@@ -1,0 +1,40 @@
+{
+  "name": "ebookstore2",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Educational e-library monorepo.",
+  "engines": {
+    "node": ">=24.0.0 <27",
+    "npm": ">=11.0.0 <12"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "validate:repo": "node ./scripts/validate-repo.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint . --max-warnings=0",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:ci": "vitest run --coverage --coverage.reportsDirectory=coverage/vitest",
+    "build": "npm run build --workspaces --if-present",
+    "quality": "npm run validate:repo && npm run format:check && npm run typecheck && npm run lint && npm run test:ci && npm run build",
+    "audit:dependencies": "npm audit --audit-level=high",
+    "runtime:info": "node -e \"console.log({node:process.version,uid:process.getuid?.(),platform:process.platform,arch:process.arch})\""
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@typescript-eslint/eslint-plugin": "8.65.0",
+    "@typescript-eslint/parser": "8.65.0",
+    "@vitest/coverage-v8": "4.1.10",
+    "eslint": "10.8.0",
+    "globals": "17.8.0",
+    "prettier": "3.9.6",
+    "typescript": "6.0.3",
+    "vitest": "4.1.10"
+  }
+}
